@@ -82,9 +82,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </PageHero>
 
       {/* Outcomes + visual */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-28">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <div data-reveal className="card-light p-3">
+          <div data-reveal className="card-light hidden p-3 lg:block">
             <ServiceVisual slug={s.slug} className="aspect-[4/3]" />
           </div>
           <div>
@@ -104,11 +104,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* Deliverables */}
-      <section id="what-you-get" className="dark-section noise relative scroll-mt-24 overflow-hidden bg-ink-950 py-20 sm:py-28">
+      <section id="what-you-get" className="dark-section noise relative scroll-mt-24 overflow-hidden bg-ink-950 py-16 sm:py-28">
         <div className="glow-ember pointer-events-none absolute -right-40 top-0 h-[500px] w-[600px] opacity-50" />
         <div className="container-x relative">
           <SectionHeading dark eyebrow="What you get" title={<>Everything included in <span className="text-gradient">{s.name.toLowerCase()}</span>.</>} />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+          <div className="rail mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
             {s.deliverables.map((d, i) => (
               <div key={d.title} data-reveal style={delay(i * 80)} className="card-dark gradient-border p-8">
                 <span className="font-display text-sm font-semibold text-ember-400">0{i + 1}</span>
@@ -129,7 +129,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* Ideal for + process */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-28">
         <div className="container-x grid gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="A great fit for" title="Who this is for." />
@@ -159,7 +159,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-line bg-paper-2 py-20 sm:py-24">
+      <section className="border-t border-line bg-paper-2 py-14 sm:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading eyebrow="FAQ" title="Common questions." />
           <div className="divide-y divide-line border-y border-line">
@@ -177,10 +177,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* Other services */}
-      <section className="bg-paper py-20 sm:py-24">
+      <section className="bg-paper py-14 sm:py-24">
         <div className="container-x">
           <h2 className="text-3xl font-semibold sm:text-4xl" data-reveal>Explore other services</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
             {others.map((o, i) => {
               const OIcon = serviceIcons[o.slug];
               return (

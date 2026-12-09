@@ -19,20 +19,24 @@ export default function ContactPage() {
     { I: WhatsAppIcon, label: "WhatsApp", value: "Chat with us", href: site.whatsappHref },
   ];
   return (
-    <section className="dark-section noise relative overflow-hidden bg-ink-950 pb-20 pt-36 sm:pb-28 sm:pt-44">
+    <section className="dark-section noise relative overflow-hidden bg-ink-950 pb-16 pt-32 sm:pb-28 sm:pt-44">
       <div className="bg-grid absolute inset-0" />
       <div className="glow-ember pointer-events-none absolute -top-40 left-[-10%] h-[600px] w-[700px] opacity-70" />
-      <div className="container-x relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div>
+      <div className="container-x relative grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="contents lg:block lg:min-w-0">
+          <div className="order-1">
           <p className="eyebrow" data-reveal>Contact</p>
-          <h1 data-reveal className="mt-5 text-5xl font-semibold leading-[1.02] text-white sm:text-6xl lg:text-7xl">
+          <h1 data-reveal className="mt-5 text-[2.75rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-7xl">
             Let&apos;s build <span className="text-gradient">something great.</span>
           </h1>
           <p data-reveal className="mt-6 max-w-md text-lg leading-relaxed text-ink-300">
             Tell us a little about your project. The more we know, the more useful our first conversation will be.
           </p>
+          </div>
 
-          <ol data-reveal className="mt-10 space-y-4">
+          {/* On phones the form comes right after the intro; details follow it. */}
+          <div className="order-3 min-w-0 lg:mt-10">
+          <ol data-reveal className="space-y-4">
             {steps.map((s, i) => (
               <li key={s} className="flex items-center gap-4 text-ink-300">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ember-500/40 bg-ember-500/10 font-display text-sm font-semibold text-ember-400">{i + 1}</span>
@@ -41,7 +45,7 @@ export default function ContactPage() {
             ))}
           </ol>
 
-          <ul data-reveal className="mt-12 grid gap-3">
+          <ul data-reveal className="mt-10 grid grid-cols-1 gap-3">
             {channels.map(({ I, label, value, href }) => (
               <li key={label}>
                 <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="card-dark group flex items-center gap-4 p-4 transition hover:border-ember-500/50">
@@ -60,9 +64,10 @@ export default function ContactPage() {
             <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ember-400" />{site.address.street}, {site.address.city} {site.address.postalCode}, {site.address.country}</p>
             <p className="flex items-start gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-ember-400" />{site.hours}</p>
           </div>
+          </div>
         </div>
 
-        <div data-reveal className="relative rounded-[2rem] bg-white p-6 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] sm:p-10">
+        <div data-reveal className="relative order-2 min-w-0 rounded-[1.75rem] bg-white p-5 sm:rounded-[2rem] sm:p-10 lg:row-span-2 lg:self-start shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)]">
           <h2 className="text-2xl font-semibold sm:text-3xl">Project inquiry</h2>
           <p className="mt-2 text-ink-600">{site.responseTime}</p>
           <div className="mt-8"><ContactForm /></div>

@@ -43,7 +43,7 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-paper py-16 sm:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <SectionHeading eyebrow="Our story" title="Software that moves businesses forward." />
           {/* TODO(content): replace with the founding story, year founded and milestones. */}
@@ -65,11 +65,11 @@ export default function AboutPage() {
       </section>
 
       {/* Principles */}
-      <section className="dark-section noise relative overflow-hidden bg-ink-950 py-20 sm:py-28">
+      <section className="dark-section noise relative overflow-hidden bg-ink-950 py-16 sm:py-28">
         <div className="glow-violet pointer-events-none absolute -left-40 top-0 h-[500px] w-[600px]" />
         <div className="container-x relative">
           <SectionHeading dark eyebrow="What we stand for" title="The principles behind our work." />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rail mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => {
               const I = principles[i];
               return (
@@ -85,20 +85,20 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section id="team" className="bg-paper py-20 sm:py-28">
+      <section id="team" className="bg-paper py-16 sm:py-28">
         <div className="container-x">
           <SectionHeading eyebrow="The team" title="The people behind your product." intro="Every project is led by people you can talk to directly." />
-          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-6 lg:grid-cols-3">
             {team.map((m, i) => (
-              <li key={m.name} data-reveal style={delay((i % 3) * 80)} className="card-light group overflow-hidden p-3">
-                <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-ink-800">
+              <li key={m.name} data-reveal style={delay((i % 3) * 80)} className="card-light group flex flex-col overflow-hidden p-1.5 sm:p-3">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.1rem] bg-ink-800 sm:aspect-[4/4.2] sm:rounded-2xl">
                   <Image src={asset(m.photo)} alt={`${m.name}, ${m.role}`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
-                <div className="flex items-start justify-between gap-4 p-5">
+                <div className="flex flex-1 flex-col gap-3 p-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:p-5">
                   <div>
-                    <h3 className="text-xl font-semibold">{m.name}</h3>
-                    <p className="mt-1 text-sm font-medium text-ember-600">{m.role}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-600">{m.bio}</p>
+                    <h3 className="text-base font-semibold leading-tight sm:text-xl">{m.name}</h3>
+                    <p className="mt-1 text-xs font-medium text-ember-600 sm:text-sm">{m.role}</p>
+                    <p className="mt-3 hidden text-sm leading-relaxed text-ink-600 sm:block">{m.bio}</p>
                   </div>
                   <div className="flex shrink-0 gap-1.5">
                     {m.linkedin && (
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 </div>
               </li>
             ))}
-            <li data-reveal className="flex flex-col justify-between rounded-3xl bg-ink-900 p-8 text-white">
+            <li data-reveal className="col-span-2 flex flex-col justify-between rounded-3xl bg-ink-900 p-7 text-white sm:col-span-1 sm:p-8">
               <div>
                 <p className="eyebrow !text-ember-400">Join us</p>
                 <h3 className="mt-4 text-3xl font-semibold">Want to build with us?</h3>
@@ -130,7 +130,7 @@ export default function AboutPage() {
       </section>
 
       {/* Office */}
-      <section className="border-t border-line bg-paper-2 py-20 sm:py-24">
+      <section className="border-t border-line bg-paper-2 py-14 sm:py-24">
         <div className="container-x grid items-center gap-10 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Visit us" title="Our office." intro={`${site.address.street}, ${site.address.city} ${site.address.postalCode}, ${site.address.country}.`} />

@@ -111,7 +111,7 @@ function StackMarquee() {
 function Services() {
   const [a, b, ...rest] = services;
   return (
-    <section className="relative bg-paper py-24 sm:py-32">
+    <section className="relative bg-paper py-16 sm:py-24 lg:py-32">
       <div className="bg-dots-light absolute inset-x-0 top-0 h-80 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
       <div className="container-x relative">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
@@ -125,7 +125,7 @@ function Services() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-2">
           {[a, b].map((s, i) => {
             const Icon = serviceIcons[s.slug];
             return (
@@ -154,7 +154,7 @@ function Services() {
           })}
         </div>
 
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rail mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {rest.map((s, i) => {
             const Icon = serviceIcons[s.slug];
             return (
@@ -187,7 +187,7 @@ function Services() {
 function WhyUs() {
   const icons = [Users, CalendarCheck, Eye, KeyRound];
   return (
-    <section className="dark-section noise relative overflow-hidden bg-ink-950 py-24 sm:py-32">
+    <section className="dark-section noise relative overflow-hidden bg-ink-950 py-16 sm:py-24 lg:py-32">
       <div className="glow-ember pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 opacity-60" />
       <div className="container-x relative grid gap-16 lg:grid-cols-[1fr_1.15fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
@@ -197,13 +197,13 @@ function WhyUs() {
             title={<>A partner, <span className="text-gradient">not a vendor.</span></>}
             intro="We measure success by what our work does for your business, not by the hours we bill. Here's what working with us looks like."
           />
-          <div data-reveal className="mt-10 flex flex-wrap gap-3">
+          <div data-reveal className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:flex sm:flex-wrap">
             <Link href="/about/" className="btn btn-ghost-dark">Meet the team</Link>
             <Link href="/process/" className="btn btn-ghost-dark">See our process</Link>
           </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="rail grid gap-5 sm:grid-cols-2">
           {values.map((v, i) => {
             const Icon = icons[i];
             return (
@@ -225,7 +225,7 @@ function WhyUs() {
 /* ───────────────────────── Process ───────────────────────── */
 function Process() {
   return (
-    <section className="bg-paper py-24 sm:py-32">
+    <section className="bg-paper py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <SectionHeading
           align="center"
@@ -233,7 +233,7 @@ function Process() {
           title="A clear process. No surprises."
           intro="Six steps from first call to launch and beyond, with a demo every week so you always see real progress."
         />
-        <ol className="relative mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="rail relative mt-10 grid gap-5 sm:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((p, i) => (
             <li key={p.step} data-reveal style={delay((i % 3) * 90)} className="card-light group relative overflow-hidden p-8">
               <span className="pointer-events-none absolute -right-2 -top-6 font-display text-[7rem] font-bold leading-none text-paper-2 transition group-hover:text-ember-100">
@@ -258,7 +258,7 @@ function Process() {
 /* ───────────────────────── Engagement models ───────────────────────── */
 function Engagement() {
   return (
-    <section className="bg-paper-2 py-24 sm:py-32">
+    <section className="bg-paper-2 py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading
@@ -266,7 +266,7 @@ function Engagement() {
             title="Flexible models that fit your stage."
             intro="Whether you need a single project delivered or a long-term product team, we'll shape the engagement around your goals and budget."
           />
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="rail grid gap-5 md:grid-cols-3">
             {engagement.map((e, i) => (
               <div
                 key={e.title}
@@ -296,7 +296,7 @@ function Engagement() {
 /* ───────────────────────── Team ───────────────────────── */
 function Team() {
   return (
-    <section className="bg-paper py-24 sm:py-32">
+    <section className="bg-paper py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
@@ -308,7 +308,7 @@ function Team() {
             <ArrowLink href="/about/">About us</ArrowLink>
           </div>
         </div>
-        <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="rail rail-sm mt-10 grid grid-cols-2 gap-4 sm:mt-14 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
           {team.map((m, i) => (
             <li key={m.name} data-reveal style={delay(i * 70)} className="group">
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-ink-800">
@@ -326,7 +326,7 @@ function Team() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${m.name} on LinkedIn`}
-                    className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink-900 opacity-0 transition group-hover:opacity-100 focus:opacity-100"
+                    className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink-900 transition md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
                   >
                     <LinkedInIcon />
                   </a>
@@ -347,7 +347,7 @@ function Team() {
 /* ───────────────────────── Testimonials (renders only with real quotes) ───────────────────────── */
 function Testimonials() {
   return (
-    <section className="bg-paper-2 py-24 sm:py-32">
+    <section className="bg-paper-2 py-16 sm:py-24 lg:py-32">
       <div className="container-x">
         <SectionHeading align="center" eyebrow="Client words" title="What our clients say." />
         <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -374,14 +374,14 @@ function Faq() {
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   return (
-    <section className="border-t border-line bg-paper py-24 sm:py-32">
+    <section className="border-t border-line bg-paper py-16 sm:py-24 lg:py-32">
       <JsonLd data={schema} />
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <SectionHeading eyebrow="FAQ" title="Questions, answered." intro="Can't find what you're looking for? We're one message away." />
-          <div data-reveal className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact/" className="btn btn-primary">Ask us anything</Link>
-            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">
+          <div data-reveal className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            <Link href="/contact/" className="btn btn-primary !px-4">Ask us anything</Link>
+            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light !px-4">
               <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp us
             </a>
           </div>

@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Mail, Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { nav } from "@/lib/site";
+import { nav, site } from "@/lib/site";
+import { WhatsAppIcon } from "./icons";
 
 export function Header() {
   const pathname = usePathname();
@@ -71,29 +72,57 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: full-height sheet */}
       <div
         id="mobile-menu"
-        className={`mx-auto mt-2 max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-ink-900/95 backdrop-blur-xl transition-all duration-500 md:hidden ${
-          open ? "max-h-[520px] opacity-100" : "pointer-events-none max-h-0 opacity-0"
+        className={`fixed inset-x-3 bottom-3 top-[76px] flex flex-col overflow-y-auto rounded-[2rem] border border-white/10 bg-ink-900/[0.97] backdrop-blur-2xl transition-all duration-500 md:hidden ${
+          open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
         }`}
       >
-        <nav aria-label="Mobile" className="flex flex-col p-3">
-          {[{ label: "Home", href: "/" }, ...nav].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between rounded-2xl px-4 py-4 font-display text-2xl font-medium text-white hover:bg-white/5"
-            >
-              {item.label}
-              <ArrowUpRight className="h-5 w-5 text-ember-400" />
-            </Link>
-          ))}
-          <Link href="/contact/" onClick={() => setOpen(false)} className="btn btn-primary mt-3">
-            Start a project <ArrowUpRight className="h-4 w-4" />
-          </Link>
+        <div className="glow-ember pointer-events-none absolute -right-20 -top-20 h-72 w-72 opacity-50" />
+        <nav aria-label="Mobile" className="relative flex flex-col px-4 pt-4">
+          {[{ label: "Home", href: "/" }, ...nav].map((item, i) => {
+            const active = item.href === "/" ? pathname === "/" : isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}
+                style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                className={`group flex items-center gap-4 border-b border-white/[0.06] px-2 py-4 transition-all duration-500 ${
+                  open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
+                }`}
+              >
+                <span className="w-6 font-display text-xs font-semibold text-ember-400">0{i + 1}</span>
+                <span className={`flex-1 font-display text-[1.9rem] font-medium leading-none ${active ? "text-ember-400" : "text-white"}`}>
+                  {item.label}
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-ink-400 transition group-active:rotate-45" />
+              </Link>
+            );
+          })}
         </nav>
+
+        <div className="relative mt-auto space-y-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="grid grid-cols-2 gap-2 text-sm">
+            <a href={`mailto:${site.email}`} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3 text-ink-300">
+              <Mail className="h-4 w-4 shrink-0 text-ember-400" /> Email us
+            </a>
+            <a href={site.phoneHref} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3 text-ink-300">
+              <Phone className="h-4 w-4 shrink-0 text-ember-400" /> Call us
+            </a>
+          </div>
+          <div className="flex gap-2">
+            <Link href="/contact/" onClick={() => setOpen(false)} className="btn btn-primary flex-1">
+              Start a project <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+               className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
+              <WhatsAppIcon className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
       </div>
     </header>
   );

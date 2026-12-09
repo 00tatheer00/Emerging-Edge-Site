@@ -180,6 +180,32 @@
   .prose-legal p + p { @apply mt-3; }
 }
 
+/* ───────────────────────── Mobile swipe rails ─────────────────────────
+   On phones a .rail becomes a horizontal, snapping carousel; from md up it is
+   whatever grid its other classes define. */
+@media (max-width: 767px) {
+  .rail {
+    display: flex !important;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem;
+    padding: 4px 1.25rem 18px;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+    transform: none !important;
+  }
+  .rail.rail-sm > * { flex-basis: 62%; }
+  html.js .rail > [data-reveal] { transition-delay: 0ms; }
+}
+
 /* ───────────────────────── Scroll reveal ─────────────────────────
    Content is only hidden once JS has confirmed it can reveal it,
    so crawlers, no-JS visitors and print always see everything. */

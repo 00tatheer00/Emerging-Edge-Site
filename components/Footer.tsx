@@ -10,8 +10,8 @@ export function Footer() {
       <div className="glow-ember pointer-events-none absolute -bottom-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 opacity-40" />
       <div className="container-x relative">
         {/* Big CTA line */}
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 py-16 md:flex-row md:items-end md:py-20">
-          <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] text-white sm:text-6xl">
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 py-14 md:flex-row md:items-end md:py-20">
+          <h2 className="max-w-3xl text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl">
             Have an idea? <br />
             <span className="text-gradient">Let&apos;s build it together.</span>
           </h2>
@@ -20,8 +20,8 @@ export function Footer() {
           </Link>
         </div>
 
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
             <Link href="/" aria-label="Emerging Edge home">
               <Logo tone="light" />
             </Link>
@@ -62,7 +62,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white">Get in touch</h3>
             <ul className="mt-5 space-y-4 text-sm">
               <li>
@@ -92,7 +92,7 @@ export function Footer() {
       </div>
 
       {/* Oversized wordmark */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pb-20 md:pb-0">
         <p className="-mb-[0.22em] text-center font-display whitespace-nowrap text-[15.5vw] font-bold leading-none tracking-tighter text-white/[0.035]">
           emerging edge
         </p>

@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
+import { MobileCTA } from "@/components/MobileCTA";
 import { JsonLd } from "@/components/ui";
 import { services, site } from "@/lib/site";
 
@@ -38,6 +39,7 @@ export const viewport: Viewport = {
   themeColor: "#07070b",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 const orgSchema = {
@@ -88,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <MobileCTA />
       </body>
     </html>
   );
