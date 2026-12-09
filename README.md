@@ -2,6 +2,8 @@
 
 The marketing site for [emergingedge.tech](https://emergingedge.tech), built with **Next.js 16 + Tailwind CSS 4** and exported as a fast, fully static site.
 
+**Live preview:** https://00tatheer00.github.io/Emerging-Edge-Site/ (rebuilt automatically on every push to `main`)
+
 ## Quick start
 
 ```bash

@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, CalendarCheck, Eye, KeyRound, Users } from "l
 import { HeroVisual, ServiceVisual, serviceIcons } from "@/components/visuals";
 import { ArrowLink, SectionHeading, delay, JsonLd } from "@/components/ui";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/icons";
-import { engagement, faqs, steps, services, site, stack, team, testimonials, values } from "@/lib/site";
+import { asset, engagement, faqs, steps, services, site, stack, team, testimonials, values } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -313,7 +313,7 @@ function Team() {
             <li key={m.name} data-reveal style={delay(i * 70)} className="group">
               <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-ink-800">
                 <Image
-                  src={m.photo}
+                  src={asset(m.photo)}
                   alt={`${m.name}, ${m.role} at Emerging Edge`}
                   fill
                   sizes="(min-width:1024px) 20vw, (min-width:768px) 33vw, 50vw"

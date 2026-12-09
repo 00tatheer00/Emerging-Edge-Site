@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { budgets, projectTypes, site, timelines } from "@/lib/site";
@@ -131,7 +132,7 @@ export function ContactForm() {
 
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-xs text-ink-400">
-          By sending, you agree to our <a href="/privacy/" className="underline hover:text-ink-900">privacy policy</a>. We never share your details.
+          By sending, you agree to our <Link href="/privacy/" className="underline hover:text-ink-900">privacy policy</Link>. We never share your details.
         </p>
         <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full disabled:opacity-70 sm:w-auto">
           {status === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <>Send message <ArrowUpRight className="h-4 w-4" /></>}

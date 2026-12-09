@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Compass, Gem, HeartHandshake, Rocket } from "lucide-react";
 import { PageHero, SectionHeading, delay } from "@/components/ui";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
-import { site, team, values } from "@/lib/site";
+import { asset, site, team, values } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -29,7 +29,7 @@ export default function AboutPage() {
             ].map(({ m, c }) => (
               <div key={m.name} className={`absolute ${c} overflow-hidden rounded-3xl border-4 border-ink-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)]`}>
                 <div className="relative aspect-[4/5]">
-                  <Image src={m.photo} alt="" fill sizes="240px" className="object-cover" priority />
+                  <Image src={asset(m.photo)} alt="" fill sizes="240px" className="object-cover" priority />
                 </div>
               </div>
             ))}
@@ -92,7 +92,7 @@ export default function AboutPage() {
             {team.map((m, i) => (
               <li key={m.name} data-reveal style={delay((i % 3) * 80)} className="card-light group overflow-hidden p-3">
                 <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-ink-800">
-                  <Image src={m.photo} alt={`${m.name}, ${m.role}`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={asset(m.photo)} alt={`${m.name}, ${m.role}`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="flex items-start justify-between gap-4 p-5">
                   <div>

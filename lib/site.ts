@@ -5,6 +5,9 @@
  * Anything marked `TODO(content)` needs a real value before launch.
  */
 
+/** Prefix a public/ asset path with the deploy base path (empty in production). */
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const site = {
   name: "Emerging Edge",
   legalName: "Emerging Edge",
