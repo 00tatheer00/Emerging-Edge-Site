@@ -24,7 +24,7 @@ Almost everything (services, team, process, FAQs, contact details) lives in **`l
 
 Team photos: drop originals in `assets-src/team/` and run `npm run images` to regenerate optimised WebP files in `public/images/team/`.
 
-Social share image: `NODE_PATH=$(npm root -g) node scripts/make-og.mjs` regenerates `public/og.png` (needs Playwright).
+Social share image: `NODE_PATH=$(npm root -g) node scripts/make-og.mjs` regenerates `public/og.jpg` (needs Playwright).
 
 ## Contact form
 
@@ -47,6 +47,6 @@ In the EmailJS dashboard, **restrict allowed origins to `emergingedge.tech`**, a
 app/                 pages (home, services, services/[slug], process, about, contact, privacy, terms, 404)
 components/          Header, Footer, ContactForm, illustrations (visuals.tsx), shared UI
 lib/site.ts          all copy and company data
-public/              images, og.png, .htaccess
+public/              images, og.jpg, .htaccess
 docs/site-audit.md   audit of the previous site
 ```

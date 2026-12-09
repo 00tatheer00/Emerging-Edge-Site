@@ -1,4 +1,4 @@
-// Renders public/og.png (1200x630) with the site's own fonts. Run: node scripts/make-og.mjs
+// Renders public/og.jpg (1200x630) with the site's own fonts. Run: node scripts/make-og.mjs
 import { createRequire } from "node:module";
 // Uses an installed Playwright (local, or global via NODE_PATH).
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -32,6 +32,6 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html, { waitUntil: "load" });
 await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: "public/og.png" });
+await page.screenshot({ path: "public/og.jpg", type: "jpeg", quality: 86 });
 await browser.close();
-console.log("public/og.png written");
+console.log("public/og.jpg written");

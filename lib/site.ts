@@ -11,7 +11,15 @@ export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? "
 export const site = {
   name: "Emerging Edge",
   legalName: "Emerging Edge",
-  url: "https://emergingedge.tech",
+  /**
+   * The address this build is served from. On Vercel it follows the production
+   * domain automatically, so link previews (WhatsApp, LinkedIn...) always work.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://emergingedge.tech"),
   tagline: "Software studio for web, mobile and SaaS",
   description:
     "Emerging Edge is a software studio in Peshawar, Pakistan, designing and building websites, mobile apps and SaaS products for startups and growing businesses worldwide.",
